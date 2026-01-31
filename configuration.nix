@@ -1,4 +1,4 @@
-{ config, pkgs, unstable, ... }:
+{ config, pkgs, lib, unstable, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -65,6 +65,7 @@
   programs.nvf = {
     enable = true;
     defaultEditor = true;
+    settings = import ./nvf-configuration.nix { inherit pkgs lib; inherit unstable; };
   };
   
   nixpkgs.config.allowUnfree = true;
